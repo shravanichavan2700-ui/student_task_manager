@@ -1,8 +1,8 @@
-﻿#Student Task Manager
+﻿# Student Task Manager
 
 Student Task Manager is a web-based application developed to manage student records, attendance, and tasks efficiently.
 
-Technologies Used
+## Technologies Used
 
 - Python
 - Flask
@@ -14,7 +14,7 @@ Technologies Used
 - jQuery
 - DataTables
 
-##Features
+## Features
 
 - Student Management
 - Attendance Management
@@ -25,7 +25,7 @@ Technologies Used
 - Login Authentication
 - Dashboard Analytics
 
-Modules
+## Modules
 
 1. Student CRUD Operations
 2. Attendance Management
@@ -34,7 +34,7 @@ Modules
 5. Reports
 6. User Authentication
 
-Learning Concepts
+## Learning Concepts
 
 - CRUD Operations
 - SQL Queries
@@ -45,6 +45,6 @@ Learning Concepts
 - Flask Routing
 - Session Management
 
-About
+## About
 
 Student Task Manager is designed to simplify student information management and task tracking through a user-friendly web application.
