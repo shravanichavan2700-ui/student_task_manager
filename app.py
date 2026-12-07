@@ -530,7 +530,7 @@ def student_tasks():
     connection.close()
 
     return render_template(
-        'students_tasks.html',
+        'student_tasks.html',
         task_records=task_records
     )
 
