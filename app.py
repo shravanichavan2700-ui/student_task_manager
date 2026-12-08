@@ -4,16 +4,16 @@ from db_config import get_database_connection
 
 app = Flask(__name__)
 
-app.secret_key='student_task_manager'
+app.secret_key = 'student_task_manager'
 
 @app.before_request
 def require_login():
     if request.endpoint not in ('login', 'static') and 'user_id' not in session:
         return redirect('/login')
 
-#Login Page
 
-@app.route('/login',methods=['GET', 'POST'])
+# Login Page
+@app.route('/login', methods=['GET', 'POST'])
 def login():
 
     if request.method == 'POST':
@@ -21,45 +21,36 @@ def login():
         username = request.form['username']
         password = request.form['password']
 
-        # Create database connection
         connection = get_database_connection()
+        cursor = connection.cursor(dictionary=True, buffered=True)
 
-        # Create cursor object
-        cursor = connection.cursor(dictionary=True)
+        try:
+            query = """
+                SELECT * FROM users
+                WHERE username = %s AND password = %s
+            """
 
-        query = """
-            SELECT * FROM users
-            WHERE username = %s AND password = %s
-        """
+            cursor.execute(query, (username, password))
+            user = cursor.fetchone()
 
-        cursor.execute(query, (username, password))
+        finally:
+            cursor.close()
+            connection.close()
 
-        user = cursor.fetchone()
-
-        cursor = connection.cursor(buffered=True)
-
-        connection.close()
-
-        # Check if user is authenticated
         if user:
-
             session['user_id'] = user['user_id']
             session['full_name'] = user['full_name']
 
-            # if user present in session redirect to the dashboard
             return redirect('/')
 
         else:
-
             return render_template(
                 'login.html',
                 error='Invalid Username or Password'
             )
 
-    return render_template(
-        'login.html',
-        error=None
-    )
+    return render_template('login.html', error=None)
+
 # Logout Route
 @app.route('/logout')
 def logout():
