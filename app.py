@@ -6,6 +6,11 @@ app = Flask(__name__)
 
 app.secret_key='student_task_manager'
 
+@app.before_request
+def require_login():
+    if request.endpoint not in ('login', 'static') and 'user_id' not in session:
+        return redirect('/login')
+
 #Login Page
 
 @app.route('/login',methods=['GET', 'POST'])
