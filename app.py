@@ -36,7 +36,7 @@ def login():
 
         user = cursor.fetchone()
 
-        cursor.close()
+        cursor = connection.cursor(buffered=True)
 
         connection.close()
 
